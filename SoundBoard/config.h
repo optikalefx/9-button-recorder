@@ -34,6 +34,12 @@ static const uint8_t MATRIX_COL_PINS[MATRIX_COLS] = {7, 8, 9};   // IO7 IO8 IO9
 // --- Recording -----------------------------------------------------------------
 #define RECORD_MAX_MS 15000   // hard cap on a single recording
 
+// Silence trim: after the tone is drained, hold off writing until the input crosses
+// this energy, so the recording starts at the first speech (drops the leading pause).
+// A pre-roll ring keeps the audio just before onset so the word attack isn't clipped.
+#define ONSET_THRESHOLD 150   // mean |sample|: measured ambient ~21, voice ~315-490
+#define PREROLL_BYTES 2048    // ~64 ms kept before onset
+
 // --- Pre-record cue tone -------------------------------------------------------
 #define TONE_FREQ_HZ 880.0f
 #define TONE_MS 120
