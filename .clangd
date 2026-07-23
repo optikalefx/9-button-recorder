@@ -1,0 +1,28 @@
+# clangd config for the editor's language server (not the build).
+# Points clangd at the arduino-cli compilation database and drops the
+# Xtensa-only compiler flags that clangd's host parser doesn't understand.
+# Regenerate the database with: tools/gen-compile-db.sh
+CompileFlags:
+  CompilationDatabase: SoundBoard/build
+  # The real xtensa compiler implies these; clangd (host target) does not, so
+  # FastLED's platform detection would otherwise hit its "unrecognized platform"
+  # #error and leave WS2812B/etc. undefined.
+  Add:
+    - -DESP32
+    - -DCONFIG_IDF_TARGET_ESP32S3=1
+  Remove:
+    - -mlongcalls
+    - -mdisable-hardware-atomics
+    - -mtext-section-literals
+    - -mfix-esp32-psram-cache-issue
+    - -mfix-esp32-psram-cache-strategy=memw
+    - -fstrict-volatile-bitfields
+    - -fno-tree-switch-conversion
+    - -fno-shrink-wrap
+
+Diagnostics:
+  # False positive from the arduino-audio-tools headers (via board_audio.h):
+  # clang's frontend rejects a constructor pattern that the Xtensa GCC used for
+  # the real build accepts. Library code, not ours, and it builds fine.
+  Suppress:
+    - constructor_redeclared

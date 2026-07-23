@@ -1,0 +1,16 @@
+{
+  "file_types": {
+    "C++": ["ino"]
+  },
+  "lsp": {
+    "clangd": {
+      "binary": {
+        "arguments": [
+          "--background-index",
+          "--header-insertion=never",
+          "--query-driver=/Users/sean/Library/Arduino15/packages/esp32/**/bin/xtensa-*-elf-*"
+        ]
+      }
+    }
+  }
+}
